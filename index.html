@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<title>Anitha Anaikkan Portfolio</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ---------------- General ---------------- */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  height: 100%;
+  overflow-x: hidden;
+  background: #020617;
+  color: #fff;
+}
+
+/* ---------------- Navbar ---------------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(2, 6, 23, 0.8);
+  z-index: 10;
+}
+
+nav div {
+  display: flex;
+  align-items: center;
+  gap: 12px;         /* ✅ use gap instead of margin */
+  flex-wrap: wrap;   /* ✅ allows next line */
+  max-width: 70%;    /* ✅ prevents overflow */
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;   /* ✅ slightly smaller */
+  transition: 0.3s;
+  margin: 0;         /* ✅ remove margin */
+}
+
+nav a:hover {
+  color: #8b5cf6;
+}
+
+
+/* ---------------- Sections ---------------- */
+section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+section h1 { font-size: 3rem; margin-bottom: 20px; }
+section p { font-size: 1.2rem; max-width: 600px; line-height: 1.8; }
+
+/* ---------------- Home ---------------- */
+#home .home-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.home-img img {
+  width: 250px;
+  height: 300px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.3);
+  box-shadow: 0 5px 20px rgba(255,255,255,0.2);
+}
+.home-content h2 { font-size: 2.5rem; }
+.home-content span { color: #38bdf8; }
+.home-content p { font-size: 1.1rem; margin: 10px 0; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn:hover { background: #8b5cf6; color: #fff; }
+
+/* Social Icons */
+.social-icons a {
+  color: #fff;
+  margin: 0 10px;
+  font-size: 1.5rem;
+  transition: 0.3s;
+}
+.social-icons a:hover { color: #38bdf8; }
+
+/* ---------------- About ---------------- */
+.about-section {
+  padding: 80px 40px;
+  color: #e5e7eb;
+  animation: fadeUp 1s ease forwards;
+}
+
+/* CENTER TOP TITLE */
+.about-heading {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  margin-bottom: 60px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.2s;
+}
+
+/* GRID LAYOUT */
+.about-container {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 50px;
+  max-width: 1100px;
+  margin: auto;
+  align-items: flex-start;
+}
+
+/* IMAGE */
+.about-img {
+  width: 270px;
+  height: 270px;
+  border-radius: 15%;
+  object-fit: cover;
+  border: 3px solid #38bdf8;
+  opacity: 0;
+  animation: slideLeft 1s ease forwards;
+  animation-delay: 0.4s;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* IMAGE HOVER EFFECT */
+.about-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+}
+
+/* TEXT */
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  color: #d1d5db;
+  opacity: 0;
+  animation: slideRight 1s ease forwards;
+  animation-delay: 0.6s;
+}
+
+/* HIGHLIGHT */
+.highlight {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .about-heading {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* Animation Base */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.slide-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideLeft 1s ease forwards;
+}
+
+.slide-right {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideRight 1s ease forwards;
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+
+
+/* ---------------- Skills Section ---------------- */
+/* Main Section */
+.skills-section {
+  padding: 100px 60px;
+  color: #f6f9fa;
+}
+
+/* Two-column layout */
+.skills-wrapper {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+
+
+.skills-title {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+
+
+/* RIGHT GRID */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.skill-card {
+  background: #0c0c0c;
+  border-radius: 16px;
+  padding: 28px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 20px rgba(1, 73, 73, 0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(69, 128, 196, 0.25);
+}
+
+/* CARD TITLE */
+.skill-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tags span {
+  background: rgba(0, 41, 78, 0.15);
+  color: #f34f8b;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(30, 180, 250, 0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .skills-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- Projects ---------------- */
+.projects-section {
+
+  padding: 80px 8%;
+  color: #fff;
+}
+
+/* Top Text */
+.portfolio-tag {
+  text-align: center;
+  color: #00e5ff;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 40px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9aa0a6;
+  margin-bottom: 60px;
+}
+
+/* Featured Projects - Vertical */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* 🔥 2 cards per row */
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto 80px auto;
+}
+
+
+.featured-card {
+  background: #0b0f14;
+  border-radius: 14px;
+  padding: 30px;
+  border: 1px solid #141a22;
+  transition: 0.3s;
+}
+
+.featured-card:hover {
+  transform: translateY(-6px);
+  border-color: #00e5ff;
+}
+
+.featured-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.featured-card p {
+  font-size: 14px;
+  color: #b0b3b8;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* Tags */
+.tags span {
+  display: inline-block;
+  background: #111820;
+  color: #00e5ff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 4px 6px 4px 0;
+}
+
+.tags.pink span {
+  color: #ff4d8d;
+}
+
+/* Footer */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.card-footer.dual {
+  gap: 12px;
+}
+
+.date {
+  color: #888;
+  font-size: 13px;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid #00e5ff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  color: #00e5ff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #00e5ff;
+  color: #000;
+}
+
+.btn.primary {
+  background: #00e5ff;
+  color: #000;
+}
+
+.btn.primary:hover {
+  background: #00bcd4;
+}
+
+/* More Projects */
+.more-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* 🔥 4 cards per row on desktop */
+  gap: 25px;
+}
+
+
+.small-card {
+  background: #0b0f14;
+  border-radius: 12px;
+  padding: 25px;
+  border: 1px solid #141a22;
+  transition: 0.3s;
+}
+
+.small-card:hover {
+  border-color: #00e5ff;
+}
+
+.small-card h4 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.small-card p {
+  font-size: 13px;
+  color: #9aa0a6;
+  margin-bottom: 15px;
+}
+
+.small-date {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.btn.small {
+  font-size: 12px;
+  padding: 6px 14px;
+}
+
+.small-actions {
+  display: flex;
+  gap: 10px;
+}
+@media (max-width: 768px) {
+  .featured-grid {
+    grid-template-columns: 1fr;   
+  }
+}
+/* Tablet */
+@media (max-width: 1024px) {
+  .more-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .more-grid {
+    grid-template-columns: 1fr;  
+  }
+}
+
+
+
+/* ---------------- Contact Section ---------------- */
+#contact {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: left;
+  color: #fff;
+  padding: 50px 20px;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+}
+
+.contact-container h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: left;
+  color: #aaa;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+#contact input,
+#contact textarea,
+#contact select {
+  background: #000;
+  border: 1px solid #1f2933;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  color: #fff;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+#contact input:focus,
+#contact textarea:focus,
+#contact select:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4);
+}
+
+#contact textarea {
+  resize: none;
+}
+
+#contact button {
+  margin-top: 10px;
+  padding: 12px;
+  background: #22d3ee;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#contact button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(34, 211, 238, 0.4);
+}
+
+.direct-mail {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.direct-mail span {
+  color: #22d3ee;
+  font-weight: 500;
+}
+
+
+/* ---------------- Footer ---------------- */
+footer {
+  background: rgba(2,6,23,0.9);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+footer .social-icons a { font-size: 1.2rem; }
+
+/* ---------------- Canvas ---------------- */
+canvas { position: fixed; inset:0; z-index:0; }
+
+/* ---------------- Responsive ---------------- */
+@media (max-width:768px) {
+  .home-container { flex-direction: column; gap: 20px; }
+  section h1 { font-size: 2rem; }
+  section p { font-size: 1rem; }
+}
+@media (max-width:480px) {
+  nav { flex-direction: column; }
+  nav a { margin: 5px 0; font-size: 0.9rem; }
+  section h1 { font-size: 1.5rem; }
+  section p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Anitha Anaikkan</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="home-container" style="display: flex; align-items: center; justify-content: space-between; padding: 50px; color: #fff;">
+    
+    <!-- Profile Image -->
+    <div class="home-img" style="flex: 1; text-align: center;">
+      <img src="assets/my_photo.png" alt="Anitha Photo" style="width: 250px; border-radius: 50%; border: 3px solid #38bdf8;">
+    </div>
+    
+    <!-- Content -->
+    <div class="home-content">
+      <h2>Hi, I'm <span>Anitha</span></h2>
+<p>I am a <span id="typing-text"></span></p>
+
+<p class="about-text">
+  A passionate Full-Stack Developer and Web Developer.  
+  I love building scalable applications, automating deployments, and crafting
+  beautiful UI/UX for modern web apps.
+</p>
+
+      
+      <!-- Buttons -->
+      <div class="home-buttons" style="margin-top: 20px;">
+        <a href="#contact" class="btn" style="padding: 10px 25px; background-color: transparent; border: 1px solid #38bdf8; color: #38bdf8; text-decoration: none; border-radius: 5px;">Hire Me</a>
+        <a href="assets/ANITHA_A_SOFTWARE_DEVELOPER.pdf" class="btn" style="padding: 10px 25px; background-color: transparent; border: 1px solid #38bdf8; color: #38bdf8; text-decoration: none; border-radius: 5px;">Download Resume</a>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="social-icons" style="margin-top: 20px;">
+        <a href="https://github.com/AnithaA14" target="_blank" style="margin-right: 15px; color: #38bdf8; font-size: 1.5rem;"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/anitha-anaikkan-5a16a0260" target="_blank" style="margin-right: 15px; color: #38bdf8; font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:anitha14anaikkan@gmail.com" style="color: #38bdf8; font-size: 1.5rem;"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="about" class="about-section fade-in">
+
+  <!-- CENTER TOP HEADING -->
+  <h2 class="about-heading">About Me</h2>
+
+  <!-- GRID BELOW -->
+  <div class="about-container">
+
+    <!-- LEFT IMAGE -->
+    <div class="about-left">
+      <img src="assets/about.png" alt="Anitha A" class="about-img" />
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="about-content">
+      <p>
+        I’m <span class="highlight">Anitha A.</span>, a final-year IT student
+        passionate about <span class="highlight">Full Stack Development</span>,
+        <span class="highlight">Cloud & DevOps</span>, and
+        <span class="highlight">Web Technologies</span>.
+      </p>
+
+      <p>
+        I enjoy building scalable applications and learning new tools to improve
+        system efficiency. My goal is to grow as a
+        <span class="highlight">Full Stack Developer & Cloud Engineer</span>,
+        contributing to impactful projects while continuously upskilling.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+
+  <div class="skills-wrapper">
+
+    <!-- LEFT SIDE : Title -->
+    <div class="skills-left">
+      <h2 class="skills-title">Tech Stack</h2>
+    </div>
+
+    <!-- RIGHT SIDE : Cards Grid -->
+    <div class="skills-right">
+
+      <div class="skills-grid">
+
+        <!-- Row 1 -->
+        <div class="skill-card">
+          <h3>Languages</h3>
+          <div class="tags">
+            <span>Java</span><span>Python</span>
+            <span>SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>data Science & Analytics</h3>
+          <div class="tags">
+            <span>Pandas</span><span>Numpy</span><span>MatplotLib</span>
+            <span>EDA</span><span>Feature 
+Engineering</span><span>Trend Analysis</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Web Technologies</h3>
+          <div class="tags">
+            <span>HTML</span><span>CSS</span>
+            <span>FastAPI</span><span>Streamlit</span><span>React.js</span>
+            <span>Node.js</span><span>Express.js</span>
+            <span>RESTful APIs</span><span>WebSocket</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Data Science & Analytics</h3>
+          <div class="tags">
+            <span>Pandas</span><span>NumPy</span><span>Matplotlib</span>
+            <span>Feature Engineering</span>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="skill-card">
+          <h3>DevOps & Tools</h3>
+          <div class="tags">
+            <span>Git</span><span>GitHub</span><span>Docker</span>
+            <span>Vercel</span><span>Postman</span><span>VS Code</span>
+            <span>Jupyter Notebook</span><span>Figma</span><span>Excel</span><span>Power Bi</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="projects" class="projects-section">
+
+  <p class="portfolio-tag">PROJECT</p>
+  <h2 class="main-title">Featured Projects</h2>
+  <p class="subtitle">A selection of my recent work and open-source contributions</p>
+
+  <!-- Featured Projects (Vertical Order) -->
+  <div class="featured-grid">
+  
+  <!-- Project: TVK Technology Website -->
+<div class="featured-card">
+  <h3>TVK Technology Website</h3>
+  <p>
+    Developed a responsive company website with dedicated Career and Services sections,
+    focusing on clean UI/UX design and deployed it on Netlify for live access.
+  </p>
+
+  <div class="tags">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Netlify</span>
+  </div>
+
+  <div class="card-footer">
+    <span class="date">Oct 2025</span>
+    <a href="https://frolicking-cendol-d8f371.netlify.app/" class="btn primary">Link</a>
+  </div>
+</div>
+
+
+    <!-- Project: FEMA Disaster Data Analysis -->
+<div class="featured-card">
+  <h3>FEMA Disaster Data Analysis & Visualization</h3>
+  <p>
+    Analyzed FEMA disaster declaration data to identify temporal trends, 
+    seasonal patterns, geographical hotspots, and incident-type distributions 
+    using data cleaning, EDA, and visualizations.
+  </p>
+
+  <div class="tags">
+    <span>Python</span>
+    <span>Pandas</span>
+    <span>Matplotlib</span>
+    <span>Seaborn</span>
+    <span>Jupyter Notebook</span>
+  </div>
+
+  <div class="card-footer">
+    <span class="date">Dec 2025</span>
+    <a href="https://github.com/AnithaA14/Fema_Declaration_USA_Analysis_Report" class="btn primary">Report</a>
+  </div>
+</div>
+
+<!-- Project: Expense Tracker -->
+<div class="featured-card">
+  <h3>Expense Tracker Web Application</h3>
+  <p>
+    Developed a Flask-based web application to manage daily expenses with 
+    user login, add/edit/delete features, and category-wise expense summaries.
+  </p>
+
+  <div class="tags">
+    <span>Python</span>
+    <span>Flask</span>
+    <span>SQLAlchemy</span>
+    <span>SQLite</span>
+    <span>HTML</span>
+    <span>CSS</span>
+  </div>
+
+  <div class="card-footer">
+    <span class="date">Jun 2025</span>
+    <a href="https://github.com/AnithaA14/expense-tracker" class="btn primary">Link</a>
+  </div>
+</div>
+
+<!-- Project: Blood Bank Management System -->
+<div class="featured-card">
+  <h3>Blood Bank Management System</h3>
+  <p>
+    Designed and developed a web-based system that allows blood donors and receivers 
+    to register, request blood, and track donor locations in real time.
+  </p>
+
+  <div class="tags">
+    <span>Python</span>
+    <span>Flask</span>
+    <span>SQLite</span>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+  </div>
+
+  <div class="card-footer">
+    <span class="date">Dec 2025</span>
+    <a href="#" class="btn primary">Link</a>
+  </div>
+</div>
+
+  </div>
+
+  <!-- More Projects -->
+  <h3 class="more-title">More Projects</h3>
+
+  <div class="more-grid">
+
+    <div class="small-card">
+  <h4>AI UI Generator</h4>
+  <p>Deterministic UI Generator using AI (Claude-style)</p>
+  <span class="small-date">Feb 2026</span>
+
+  <a href="https://github.com/AnithaA14/ryze-ai-ui-generator.git" target="_blank" class="btn small">Code</a>
+  <a href="https://ryze-ai-ui-generator-789t73gbe-aanithas-projects.vercel.app" target="_blank" class="btn small">Live</a>
+</div>
+w
+
+    <div class="small-card">
+      <h4>tablesnap</h4>
+      <p>A TypeScript project</p>
+      <span class="small-date">Dec 2025</span>
+      <div class="small-actions">
+        <a href="#" class="btn small">Code</a>
+        <a href="#" class="btn small primary">Demo</a>
+      </div>
+    </div>
+
+    <div class="small-card">
+      <h4>legal-eagle</h4>
+      <p>A Python project</p>
+      <span class="small-date">Dec 2025</span>
+      <a href="#" class="btn small">Code</a>
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section id="contact">
+  <div class="contact-container">
+    <h1>Get in Touch</h1>
+    <p class="subtitle">Have a project in mind or want to collaborate? I’d love to hear from you.</p>
+
+    <form id="contact-form">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="from_name" placeholder="Your name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="from_email" placeholder="your@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <select name="subject" required>
+          <option value="">Select a subject</option>
+          <option>Project Inquiry</option>
+          <option>Collaboration</option>
+          <option>Job Opportunity</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Message</label>
+        <textarea name="message" placeholder="Tell me about your project or inquiry..." rows="5" required></textarea>
+      </div>
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p class="direct-mail">
+      Prefer email directly? <span>anitha14anaikkan@gmail.com</span>
+    </p>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 Anitha | All Rights Reserved</p>
+  <div class="social-icons">
+    <a href="https://github.com/AnithaA14" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/anitha-anaikkan-5a16a0260" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <a href="mailto:anitha14anaikkan@gmail.com"><i class="fas fa-envelope"></i></a>
+  </div>
+</footer>
+
+<!-- Particle Background -->
+<canvas id="bg"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+// ---------------- Particle Network ----------------
+const canvas = document.getElementById("bg");
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.z = 7;
+
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+
+const mouse = new THREE.Vector2(999,999);
+window.addEventListener('mousemove', e=>{
+  mouse.x = (e.clientX/window.innerWidth)*2-1;
+  mouse.y = -(e.clientY/window.innerHeight)*2+1;
+});
+
+const COUNT = 140;
+const CENTER_RADIUS = 2.5;
+
+function getBounds(){
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const height = 2*Math.tan(vFov/2)*camera.position.z;
+  const width = height*camera.aspect;
+  return {width: width/2, height: height/2};
+}
+let bounds = getBounds();
+
+const particles = [];
+const velocities = [];
+const positions = [];
+
+function randomOutsideCenter(){
+  let x,y;
+  do{
+    x = (Math.random()*2-1)*bounds.width;
+    y = (Math.random()*2-1)*bounds.height;
+  } while(Math.sqrt(x*x+y*y)<CENTER_RADIUS);
+  return new THREE.Vector3(x,y,0);
+}
+
+for(let i=0;i<COUNT;i++){
+  const p = randomOutsideCenter();
+  particles.push(p);
+  velocities.push(new THREE.Vector3((Math.random()-0.5)*0.025,(Math.random()-0.5)*0.025,0));
+  positions.push(p.x,p.y,p.z);
+}
+
+const geometry = new THREE.BufferGeometry();
+geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+
+const points = new THREE.Points(geometry, new THREE.PointsMaterial({
+  color: 0x1e40af,
+  size:0.05,
+  opacity:0.9,
+  transparent:true
+}));
+scene.add(points);
+
+const lines = new THREE.Group();
+scene.add(lines);
+const lineMaterial = new THREE.LineBasicMaterial({color:0x8b5cf6, transparent:true, opacity:0.35});
+
+function animate(){
+  requestAnimationFrame(animate);
+  lines.clear();
+
+  const mousePoint = new THREE.Vector3(mouse.x*bounds.width, mouse.y*bounds.height, 0);
+
+  for(let i=0;i<COUNT;i++){
+    particles[i].add(velocities[i]);
+    if(particles[i].x>bounds.width || particles[i].x<-bounds.width) velocities[i].x*=-1;
+    if(particles[i].y>bounds.height || particles[i].y<-bounds.height) velocities[i].y*=-1;
+
+    if(particles[i].length()<CENTER_RADIUS){
+      const dir = particles[i].clone().normalize();
+      particles[i].copy(dir.multiplyScalar(CENTER_RADIUS+0.05));
+      velocities[i].reflect(dir);
+    }
+
+    let connections=0;
+    if(particles[i].distanceTo(mousePoint)<2){
+      for(let j=i+1;j<COUNT && connections<5;j++){
+        if(particles[i].distanceTo(particles[j])<1.5){
+          connections++;
+          const lineGeo = new THREE.BufferGeometry().setFromPoints([particles[i],particles[j]]);
+          lines.add(new THREE.Line(lineGeo,lineMaterial));
+        }
+      }
+    }
+
+    positions[i*3] = particles[i].x;
+    positions[i*3+1] = particles[i].y;
+    positions[i*3+2] = particles[i].z;
+  }
+  geometry.attributes.position.needsUpdate=true;
+  renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener("resize",()=>{
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  bounds=getBounds();
+});
+
+// ---------------- Typing Animation ----------------
+const roles = ["Fullstack Developer","Cloud DevOps Engineer","Web Developer"];
+const typingText = document.getElementById("typing-text");
+let roleIndex=0,charIndex=0,isDeleting=false;
+let typingSpeed=120,erasingSpeed=80,delayBetweenRoles=1500;
+function typeEffect(){
+  const currentRole = roles[roleIndex];
+  if(!isDeleting && charIndex<=currentRole.length){
+    typingText.textContent=currentRole.substring(0,charIndex++);
+    setTimeout(typeEffect, typingSpeed);
+  } else if(isDeleting && charIndex>=0){
+    typingText.textContent=currentRole.substring(0,charIndex--);
+    setTimeout(typeEffect, erasingSpeed);
+  } else if(!isDeleting && charIndex>currentRole.length){
+    isDeleting=true;
+    setTimeout(typeEffect, delayBetweenRoles);
+  } else if(isDeleting && charIndex<0){
+    isDeleting=false;
+    roleIndex=(roleIndex+1)%roles.length;
+    setTimeout(typeEffect, typingSpeed);
+  }
+}
+typeEffect();
+
+
+
+emailjs.init("a3dBTMijxI80SkiAl");  
+
+  document.getElementById("contact-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    emailjs.sendForm("service_jwi4ocf", "template_6tekpmn", this)
+      .then(function() {
+        alert("✅ Message sent successfully!");
+        document.getElementById("contact-form").reset();
+      })
+      .catch(function(error) {
+        alert("❌ Failed to send message: " + error.text);
+      });
+  });
+</script>
+
+</body>
+</html>
